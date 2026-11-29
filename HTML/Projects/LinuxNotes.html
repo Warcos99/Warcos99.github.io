@@ -4,7 +4,6 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Linux Notes</title>
-        <!--- insert title --->
         <link rel="stylesheet" href="/Assets/Styles/fonts.css" />
         <link rel="stylesheet" href="/Assets/Styles/style.css" />
         <link rel="stylesheet" href="/Assets/Styles/navbar.css" />
@@ -13,13 +12,70 @@
         <div class="layout">
             <div id="header"></div>
             <div class="content">
-                <div id="LinuxNotes"></div>
-                <!--- insert ID --->
+              <h1>Linux Command Reference Page</h1>
+              <hr>
+              <h2>Basic Shell Commands</h2>
+              <p>Commands will be displayed in code blocks.  <code>#</code> denotes a comment, i.e. something that will not actually be run in code, but will explain what is going on.</pd>
+              
+              <h3>ls</h3>
+              <p><code>ls</code> is used to list all items in current directory.  It has several options, the most popular are <code>-f</code>, <code>-l</code>, and <code>-a</code>. These options can be combined into a single command.
+              <pre><code>
+                ls -l #'long', list with more details
+                ls -f #'file', list with file information
+                ls -a #'all', list including dot files
+              </code></pre>
+
+              <h3>cp</h3>
+              <p><code>cp</code> is used to copy files.
+              <pre><code>
+                cp file1 file2  #copy file1, call the copy file2
+                cp file1 dir1 #copy file1 into directory called dir1
+                cp file1 file2 file3 dir1 #copy file1 file2 and file3 into directory called dir
+              </code></pre>
+
+              <h3>mv</h3>
+              <h3>touch</h3>
+              <h3>rm</h3>
+              <h3>echo</h3>
+              <h3>cd</h3>
+              <h3>mkdir</h3>
+              <h3>rmdir</h3>
+              <h3>grep</h3>
+              <h3>less</h3>
+              <h3>diff</h3>
+              <h3>find</h3>
+              <h3>head & tail</h3>
+
+              <hr>
+
+              <h2>Linux Concepts</h2>
+              
+              <h3>globbing</h3>
+              <h3>pipping and sending commands</h3>
+              <h3>file details</h3>
+              <h3>chmod</h3>
+
+              <hr>
+
+              <h2>Other Notes</h2>
+              
+              <h3>FTP and SSH</h3>
+              <h3>Connect to Internet</h3>
+              <h3>Aliases</h3>
+              <h3>Scripts</h3>
+              <h3>DVTM set up</h3>
+              <h3>Mounting flash drives</h3>
+              <h3>Using Git</h3>
+              
             </div>
         </div>
 
-        <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-        <script src="/Assets/Scripts/loadcontent.js"></script>
         <script src="/Assets/Scripts/lightbox.js"></script>
+        <script>
+          fetch("/header.html")
+            .then(response => response.text())
+            .then(html => {
+              document.getElementById("header").innerHTML = html});
+        </script>
     </body>
 </html>
