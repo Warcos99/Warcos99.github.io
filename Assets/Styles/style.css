@@ -6,7 +6,9 @@
   --accent1: #2fa4d7;
   --accent2: #f7c85c;
   --light: #f5e9d8;
-
+  --block: #073B12;
+  --greenT: #00ff41;
+}
 
 /*****************/
 /*    style      */
@@ -49,23 +51,24 @@ body {
 
 pre {
     /* for code blocks */
-    border: 2px solid #00ff41;
-    padding: 20px;
-    background-color: #0d0d0d;
+    border: 2px solid var(--dark);
+    padding: 8px 20px;
+    background-color: var(--block);
     overflow-x: auto; /* prevents long lines from breaking layout */
-    box-shadow: 0 0 8px rgba(0, 255, 65, 0.3);
+    box-shadow: 5px 5px 20px var(--dark);
 }
 
 pre code {
     /* for text in code blocks */
-    font-family: "Courier New", monospace;
-    color: #00ff41;
+    text-align: left;
+    font-family: "JetBrainsMono", monospace;
+    color: var(--greenT);
 }
 
 code {
     /* inline code in normal text */
-    font-family: "Courier New", monospace;
-    color: var(--dark); /* keep your original color here */
+    font-family: "JetBrainsMono", monospace;
+    color: var(--block); /* keep your original color here */
 }
 
 hr {

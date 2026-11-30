@@ -20,41 +20,158 @@
               <h3>ls</h3>
               <p><code>ls</code> is used to list all items in current directory.  It has several options, the most popular are <code>-f</code>, <code>-l</code>, and <code>-a</code>. These options can be combined into a single command.
               <pre><code>
-                ls -l #'long', list with more details
-                ls -f #'file', list with file information
-                ls -a #'all', list including dot files
+ls -l #'long', list with more details
+ls -f #'file', list with file information
+ls -a #'all', list including dot files
               </code></pre>
 
               <h3>cp</h3>
               <p><code>cp</code> is used to copy files.
               <pre><code>
-                cp file1 file2  #copy file1, call the copy file2
-                cp file1 dir1 #copy file1 into directory called dir1
-                cp file1 file2 file3 dir1 #copy file1 file2 and file3 into directory called dir
+cp file1 file2            #copy file1, call the copy file2
+cp file1 dir1             #copy file1 into directory called dir1
+cp file1 file2 file3 dir1 #copy file1 file2 and file3 into directory called dir
               </code></pre>
 
               <h3>mv</h3>
+              <p><code>mv</code> is used to rename and move files.</p>
+              <pre><code>
+mv file1 file2    # rename file1 into file2
+mv file1 dir1     # move file1 into directory dir1
+              </code></pre>
+              
               <h3>touch</h3>
+              <p><code>touch</code> is used to create files.</p>
+              <pre><code>
+touch file1    # create a file named file1. 
+# if file1 already exists, it refreshes "last updated" to now
+              </code></pre>
+              
               <h3>rm</h3>
+              <p><code>rm</code> is used to remove files.</p>
+              <pre><code>
+rm file1    # delete file1
+              </code></pre>
+              
               <h3>echo</h3>
+              <p><code>echo</code> prints out any text after it</p>
+              <pre><code>
+echo "Hello World"    # returns Hello World as a string
+echo Hello World      # Still returns Hellow World
+echo $variable        # If variable=5, returns 5. $ indicates you are referencing a variable.
+              </code></pre>
+              
               <h3>cd</h3>
-              <h3>mkdir</h3>
-              <h3>rmdir</h3>
+              <p><code>cd</code> is used to change directory. It stands for "Current Directory" but I always think of it as "Change Directory"</p>
+              <pre><code>
+cd [path]    # change directory to the specified path
+cd ..        # change to directory above this one in hierarchy
+cd           # Go to "~", i.e. /home/user
+cd ~/[path]  # using "~" automatically adds /home/user, so it can be used for non-relative paths
+              </code></pre>
+              
+              <h3>mkdir & rmdir</h3>
+              <p><code>mkdir</code> is used to make directories (folders).  <code>rmdir</code> is used to remove directories.</p>
+              <pre><code>
+mkdir dirName    # make a directory called dirName
+rmdir dirName    # remove (delete) directory called dirName
+              </code></pre>
+              
               <h3>grep</h3>
+              <p><code>grep</code> is used to print lines from files
+              <pre><code>
+grep root /etc/passwd       # print out all lines that have the word "root" from the file "passwd" inside /etc
+grep -v root /etc/passwd    # -v is an inverse search.  This pulls up all lines WITHOUT "root"
+grep -i root /etc/passwd    # -i is a case senstive search.  This won't pull up lines with "ROOT" for example
+              </code></pre>
+              
               <h3>less</h3>
+              <p><code>less</code> is used when the output of a command is too large. It lets you see the output in chunks.  You pipe this through a "|" after a command.</p>
+              <pre><code>
+grep root /etc/passwd | less    # outputs the command in chunks. 
+# Press arrow keys to move through pages. press "q" to quit the page and go back to terminal.
+# From this page, use ?word to search backwards for a word
+# From this page, use /word to search forwards for a word
+              </code></pre>
+              
               <h3>diff</h3>
+              <p><code>diff</code> is used to show the difference between files.</p>
+              <pre><code>
+diff file1 file2    # shows the differences between file1 and file2
+              </code></pre>
+              
               <h3>find</h3>
+              <p><code>find</code> is used to find a file in a directory.</p>
+              <pre><code>
+find dir -name file1 -print    # find a file named file1 from within a directory named dir
+# If using globbing, encase in single quotes like this: '*'
+              </code></pre>
+              
               <h3>head & tail</h3>
-
+              <p><code>head</code> is used to print out the first 10 lines of a file.  <code>tail</code> is used to print out the last 10 lines of a file.</p>
+              <pre><code>
+head file1       # shows the first 10 lines of file1
+head -n file1    # shows the first n lines of file1
+head +n file1    # shows the first 10 lines starting from line n of file1
+tail file1       # shows the last 10 lines of file1
+tail -n file1    # shows the last n lines of file1
+tail +n file1    # shows the last 10 lines starting from line n of file1
+              </code></pre>
+              
               <hr>
 
               <h2>Linux Concepts</h2>
               
               <h3>globbing</h3>
+              <p>Globbing is using special characters to generalize any type of search or command.  The two characters in question are "*" and "?".</p>
+              <pre><code>
+grep at* file     # returns all lines in "file" that contain words that start with "at"
+grep *at file     # returns all lines in "file" that contain words that end with "at"
+grep *at* file    # returns all lines in "file" that contain words that have "at" somewhere in the middle
+grep ?at file     # ? substitutes a single character. so "?at" could return all lines that contain "cat" and "bat" and "rat" and so on.
+              </code></pre>
+              
+              
               <h3>pipping and sending commands</h3>
-              <h3>file details</h3>
-              <h3>chmod</h3>
+              <p>You can pipe commands into other commands with the "|" character.</p>
+              <pre><code>
+grep root file | less    # returns the output of "grep root file" through the "less" command.
+# I.E. it outputs the result in several pages for easier reading.  
+              </code></pre>
+              <p>You can send output of commands to files using the ">" character.</p>
+              <pre><code>
+command > file    # send output of "command" into "file". If "file" does not exist, it will create it.
+command > command # You can also send the output of a command into another command.
+              </code></pre>
 
+              
+              <h3>file details</h3>
+              <p>if you run <code>ls -l</code> you will see lots of information about the files and direcotires listed.  The information might look something like this:</p>
+              <pre><code>
+d--------- 1 file    # the first character tells you if it is a directory or a file. d=direcotry, -=file
+-rwx------ 1 file    # the next set of three characters are for USER permissions: r-read w-write x-execute
+----rwx--- 1 file    # the next set of three characters are for GROUP permissions: r-read w-write x-execute
+-------rwx 1 file    # the last set of three characters are for OTHER permissions: r-read w-write x-execute
+---------- 1 file    # the number a the end tells you mode of the file.  mostly it will be set to 1
+
+-rw-r-x-wx 1 file    # Example: file is not a directory, USER has read and write permissions
+                     # GROUP has read and execute permissions, and OTHER has write and execute permissions
+                     
+drwxr-xr-x 1 dir     # Example: dir is a directory, USER has read, write, and execute permissions
+                     # GROUP has read and execute permission, OTHER has read and execute permission.
+              </code></pre>
+              <p>directories should have execute permission, lest one is unable to open them.</p>
+              
+              <h3>chmod</h3>
+              <p><code>chmod</code> is used to change permissions on files.  The chmod command has many different options.</p>
+              <pre><code>
+chmod u+rw file   # change permissions on file.
+chmod u__ file    # the first character determines the group who will change permissions. u-user g-group o-other
+chmod _+_ file    # the second character determines if we are adding or removing permissions. + add permission, - remove permission.
+chmod __rw file   # the third character determins what type of permissions are in question. r-read w-write x-execute. 
+chmod go+rw file  # Example: this give GROUP & OTHER permissions to READ & WRITE.
+              </code></pre>
+              
               <hr>
 
               <h2>Other Notes</h2>
@@ -63,7 +180,48 @@
               <h3>Connect to Internet</h3>
               <h3>Aliases</h3>
               <h3>Scripts</h3>
+              
               <h3>DVTM set up</h3>
+              <p>You can use dvtm to make tty more usable.  This is my personal set up configured in <code>~/bin/dvtm-launch</code>.  This configures a navbar set up on the top with pertinent information.</p>
+              <pre><code>
+FIFO="/tmp/dvtm-status.$$"
+
+[ -p "$FIFO" ] || mkfifo -m 600 "$FIFO" || exit 1
+
+while true; do
+
+	#battery info
+	battery=$(acpi -b 2>/dev/null | sed -n 's/^Battery [0-9]: \([^,]*\),\([^,]*\),.*$/\1 \2/p')
+	[ -z "$battery" ] && battery="NoBat"
+
+	#Internet connectivity
+	if ping -c 1 -W 1 google.com >/dev/null 2>&1; then
+		net="Net:OK"
+	else
+		net="Net:FAIL"
+	fi
+	
+	#Date and Time
+	datetime=$(date "+%Y-%m-%d %H:%M")
+	
+	#Output status line
+	echo "Bat: $battery | $net | $datetime"
+	
+	sleep 5
+	
+done > "$FIFO" &
+
+STATUS_PID=$!
+dvtm -s "$FIFO" "$@" 2> /dev/null
+kill $STATUS_PID
+wait $STATUS_PID 2> /dev/null
+rm -f "$FIFO"
+              </code></pre>
+              <p>You can configure dvtm to automatically launch on certain tty screens. Add the following code to <code>~/.bash_profile</code>.</p>
+              <pre><code>
+[[ -z $DISPLAY && $(tty) = /dev/tty1 ]] && exec ~/bin/dvtm-launch
+              </code></pre>
+              
               <h3>Mounting flash drives</h3>
               <h3>Using Git</h3>
               
