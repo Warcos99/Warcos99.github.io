@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chalkboard</title>
+  <link rel="stylesheet" href="/Assets/Styles/fonts.css" />
+  <link rel="stylesheet" href="/Assets/Styles/style.css" />
+  <link rel="stylesheet" href="/Assets/Styles/navbar.css" />
+<!-- STYLE EXTRA STrT-->
+<style>
+#board {
+  display: block; 
+  margin: 8px auto 0;
+  touch-action: none;
+  border: 4px solid var(--accent2);
+  width: 85vw;
+  height: 200vh;
+  background-image:url('/Assets/Images/chalkboard.jpg');
+  background-size: cover;
+  background-position: center;
+}
+</style>
+<!-- STYLE EXTRA END -->
+</head>
+<body>
+  <div id="header"></div>
+  <div class="content">
+<!-- CONTENT STrT-->
+<h1 style='text-align:center'>chalkboard</h1>
+<hr>
+<canvas id="board" ></canvas>
+<script src="/Assets/Scripts/chalkboard.js"></script>
+<hr>
+<!--CONTENT END -->
+  </div>
+
+  <script src="/Assets/Scripts/lightbox.js"></script>
+  <script>
+    fetch("/header.html")
+      .then(response => response.text())
+      .then(html => {
+        document.getElementById("header").innerHTML = html;
+      });
+  </script>
+</body>
+</html>
