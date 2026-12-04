@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Website How To</title>
+        <link rel="stylesheet" href="/Assets/Styles/fonts.css" />
+        <link rel="stylesheet" href="/Assets/Styles/style.css" />
+        <link rel="stylesheet" href="/Assets/Styles/navbar.css" />
+    </head>
+
+    <body>
+        <div id="header"></div>
+        <div class="content">
+        <h1>How to make a website</h1>
+        <p>Page is in the works.  Previous version of this page is out of date.  I have learned alot about web development in the last year, and I think I can do a better job at this.</p>
+        </div>
+
+        <script src="/Assets/Scripts/lightbox.js"></script>
+        <script>
+          fetch("/header.html")
+            .then(response => response.text())
+            .then(html => {
+              document.getElementById("header").innerHTML = html;
+            });
+        </script>
+    </body>
+</html>

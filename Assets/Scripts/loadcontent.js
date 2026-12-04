@@ -32,7 +32,7 @@ loadMarkdown("/MarkdownFiles/Blogs/Tensions.md", "Tensions");
 loadMarkdown("/MarkdownFiles/Blogs/ProjectLoudMouth.md", "ProjectLoudMouth");
 
 /* ---- Calls for Projects page ---- */
-loadMarkdown("/MarkdownFiles/Projects/ProjectsIndex.md", "Projects");
+loadMarkdown("/Projects/ProjectsIndex.md", "Projects");
 loadMarkdown("/MarkdownFiles/Projects/WebsiteMakingNotes.md", "WebsiteNotes");
 loadMarkdown("/MarkdownFiles/Projects/LinuxNotes.md", "LinuxNotes");
 loadMarkdown("/MarkdownFiles/Projects/BeginnerBookbinding.md", "Bookbinding1");

@@ -54,8 +54,9 @@ pre {
     border: 2px solid var(--dark);
     padding: 8px 20px;
     background-color: var(--block);
+    border-radius: 16px;
     overflow-x: auto; /* prevents long lines from breaking layout */
-    box-shadow: 5px 5px 20px var(--dark);
+    box-shadow: 8px 8px 1px var(--accent1);
 }
 
 pre code {
@@ -63,18 +64,24 @@ pre code {
     text-align: left;
     font-family: "JetBrainsMono", monospace;
     color: var(--greenT);
+    background: none;
+    padding: 0;
+    border-radius: 0;
 }
 
 code {
     /* inline code in normal text */
     font-family: "JetBrainsMono", monospace;
-    color: var(--block); /* keep your original color here */
+    background: var(--block);
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    color: var(--greenT); /* keep your original color here */
 }
 
 hr {
     /* the horizontal line */
     border: none;
-    border-top: 2px solid var(--dark);
+    border-top: 2px solid var(--accent1);
     width: 100%;
     margin: 20px auto;
 }
@@ -138,5 +145,40 @@ main img {
 */
   .tracker-columns {
     gap: 20px;
+  }
+}
+
+/**********************************/
+/* responsive image grid          */
+/**********************************/
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 4px;
+}
+
+.column {
+  flex: 24%;
+  max-width: 25%;
+  padding: 0 4px;
+}
+.column img{
+  margin-top: 8px;
+  vertical-align: middle;
+  width: 100%;
+}
+/* responsive layout */
+@media screen and (max-width: 800px){
+  .column {
+    flex: 49%;
+    max-width: 50%;
+  }
+}
+
+@media screen and (max-width: 600px){
+  .column{
+    flex: 99%;
+    max-width:100%;
   }
 }

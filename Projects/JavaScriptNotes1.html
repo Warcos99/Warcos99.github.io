@@ -1,0 +1,382 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>JavaScript</title>
+        <link rel="stylesheet" href="/Assets/Styles/fonts.css" />
+        <link rel="stylesheet" href="/Assets/Styles/style.css" />
+        <link rel="stylesheet" href="/Assets/Styles/navbar.css" />
+    </head>
+    <body>
+        <div id="header"></div>
+        <div class="content">
+<h1>Learning JavaScript</h1>
+
+<p>The following notes are taken from reading through Marijn Haverbeke's wonderful book <a href="https://eloquentjavascript.net/index.html">Eloquent JavaScript</a>.</p>
+
+<p>The link provided leads to the official website for the book, in which you can read it for free and get access to all the example code. It even has a neat feature where you can try out the code on that website itself. Highly recommend it!</p>
+
+<p>We will be skipping chapter 1, as that chapter is devoted to the background of JavaScript, and the structure of the book itself.</p>
+
+<hr>
+
+<h2>Chapter 2: Values, Types, and Operators</h2>
+
+<p><strong>Strings</strong> can be denoted with single quotes, double quotes, or even backticks. For the most part there is no difference between them, so long as you are consistent with the use of them. There is one little difference that comes along with using backticks though.</p>
+
+<pre><code>console.log(`half of 100 is ${100/2}`)
+//-&gt; half of 100 is 50</code></pre>
+
+<p>As you can see, using backticks allows you to use code inside of the string using the syntax of <code>${}</code>.</p>
+
+<p><code>typeof</code> spits out the type of a value.</p>
+<pre><code>typeof 4.5
+//-&gt; 'number'</code></pre>
+
+<p>For numbers, you can use the following operations:</p>
+<pre><code>4+4 //addition
+4-4 //subtraction
+4*4 //multiplication
+4/4 //division
+4**2 //exponentiation
+4%3 //modulus (spits out the remainder)</code></pre>
+
+<p>Boolean Values are spit out from a plethora of different situations. Here are some examples</p>
+<pre><code>3&gt;2; //-&gt; true
+3&lt;2; //-&gt; false
+"Ardvark" &lt; "Zoroaster"; //-&gt; true</code></pre>
+
+<p>One quick note about the getting a boolean value from strings, the value of a string is dependendent on it's alphabetical position. A's will be below B's below C's etc... But uppercase letters will always be below lowercase letters.</p>
+<pre><code>"A"&lt;"Z"&lt;"a"&lt;"z"</code></pre>
+
+<p>NaN is the only value that is not equal to itself.</p>
+<pre><code>NaN == NaN //-&gt; false</code></pre>
+
+<p>Operations on boolean values are as follows:</p>
+<pre><code>true &amp;&amp; false; //-&gt;false, AND
+true || false; //-&gt;true, OR
+!true; //-&gt;false, NOT</code></pre>
+
+<p>Ternary operations are super handy. There are three parts to the operation:</p>
+<pre><code>argument ? output1 : output2;</code></pre>
+
+<p>if the argument is <code>true</code>, then the output will be <code>output1</code>. if the argument is <code>false</code>, then the output will be <code>output2</code>.</p>
+<pre><code>true ? 1 : 2; //-&gt;1
+false ? 1 : 2; //-&gt;2</code></pre>
+
+<p><strong>Weirdsies</strong><br>
+Why do people hate JavaScript? Well, here are some probable reasons. If you do operations on values that of the wrong type, the language will not spit out an error, it will instead try to convert the value into the correct type. This sounds helpful until you realize that conversion is not done in any sort of intuitive way.<br>
+Here are some examples of weird choices that JavaScript makes for you without telling you.</p>
+<pre><code>8*null; //-&gt; 0
+"5"-1; //-&gt; 4
+"5"+1; //-&gt; "51""
+"five"*2; //-&gt; NaN
+false == 0; //-&gt; true
+null == undefined; //-&gt; true
+null == 0; //-&gt; false</code></pre>
+
+<p>If you do not want automatic type conversion, add an extra <code>=</code> to the symbol we use to check for sameness. The extra equal's sign makes the check true only if both values are exactly the same. It is good practice to use these.</p>
+
+<p><code>===</code> instead of <code>==</code></p>
+
+<p><code>!==</code> instead of <code>!=</code></p>
+
+<hr>
+
+<h2>Chapter 3: Program Structure</h2>
+
+<p>To set a variable, use <code>let</code> and end every line of code with <code>;</code>.</p>
+<pre><code>let ten = 10;
+let mood = 'light';
+let mood = 'dark';
+let one=1, two=2;</code></pre>
+
+<p>You can also use <code>var</code> and <code>const</code>. Using <code>var</code> is not ideal since apparently it's got some more weirdsies. But it is good practice to use <code>const</code> for variables that you know will not change.</p>
+
+<p><strong>Functions</strong><br>
+We will go over functions in more detail later, but here are some very useful functions implemented into JavaScript by default.</p>
+<pre><code>prompt("enter Passcode"); //function in browser only, pulls up prompt window
+console.log(); // displays, kinda like the print function
+Math.max(2,4); //-&gt;4
+Math.min(2,4); //-&gt;2
+Number(); //converts value into number
+String(); //converts value into string
+Boolean(); //converts value into boolean
+Number.isNaN(); //returns true if number is NaN</code></pre>
+
+<p><strong>Conditional Executions</strong></p>
+
+<p><strong>if</strong></p>
+<pre><code>let num=Number(prompt("Pick a Number"));
+if (num&lt;10){
+  console.log("your number is less than ten");
+}</code></pre>
+
+<p><strong>if else</strong></p>
+<pre><code>let num=Number(prompt("Pick a Number"));
+if (num&lt;10){
+  console.log("Your number is less than 10");
+}else {
+  console.log("Your number is 10 or more");
+}</code></pre>
+
+<p><strong>if else with more conditions</strong></p>
+<pre><code>let num=Number(prompt("Pick a Number"));
+if (num&lt;10){
+  console.log("small");
+}else if (num&lt;100) {
+  console.log("medium");
+} else {
+  console.log("large");
+}</code></pre>
+
+<p><strong>while</strong></p>
+<pre><code>let number=0;
+while (number &lt;=12){
+  console.log(number);
+  number=number+2;
+}</code></pre>
+
+<p><strong>do</strong></p>
+
+<p>do loops are much like a while loop, except it runs the loop once first, THEN it checks if it should run the loop again.</p>
+<pre><code>let yourName;
+do{
+  yourName = prompt("who are you?");
+} while (!yourName);
+console.log("Hello"+yourName);</code></pre>
+
+<p><strong>for</strong></p>
+
+<p>the for loop consists of 3 arguments in the function.</p>
+<ul>
+  <li>1 - <code>let num=0;</code> - this initializes the loop</li>
+  <li>2 - <code>num &lt;= 12;</code> - checks for the loop to continue</li>
+  <li>3 - <code>num++</code> - updates the loop</li>
+</ul>
+<pre><code>for (let num=0; num &lt;= 12; num++){
+  console.log(num);
+}</code></pre>
+
+<p><strong>switch</strong></p>
+<pre><code>switch (prompt("what is the weather like?")){
+  case "rainy":
+    console.log("Remember to bring an umbrella.");
+    break;
+  case "sunny":
+    console.log("dress lightly.");
+    break;
+  case "etc..":
+    console.log("you can have as many cases as you want");
+    break;
+}</code></pre>
+<p>and</p>
+<pre><code>switch (true){
+  case /*boolean statement*/:
+    /*stuff that happens*/;
+    break;  
+  case /*boolean statement*/:
+    /*stuff that happens*/;
+    break;
+}</code></pre>
+
+<p><strong>break</strong></p>
+
+<p>Use <code>break;</code> to end the loop early.<br>
+the following example finds the first number bigger than 20 that is divisible by 7.</p>
+<pre><code>for (let current=20; ;current++){
+  if (current % 7 == 0){
+    console.log(current);
+    break;
+  }
+}</code></pre>
+
+<p><strong>counter</strong></p>
+
+<p>You can update a counter in a loop in a couple different ways:</p>
+<pre><code>// let x be the amount you want to increase the counter by
+counter = counter + x;
+counter += x;
+counter++; //this only works if x = 1</code></pre>
+
+<hr>
+
+<h2>Chapter 4: functions</h2>
+
+<p>Examples of defining a function:</p>
+
+<pre><code>// regular function notation
+const square1 = function(x){
+  return x*x;
+};
+
+// alternative notation.  this is 
+//read by JS before any other code, no 
+//matter where it's placed in the code.
+function square2(x){
+  return x*x;
+}
+
+// arrow notation
+const square3 = (x) =&gt;{
+  return x*x;
+};
+
+// simplified arrow notation.  Only works 
+// if you have 1 input and 1 output
+const square4 = x =&gt; x*x;</code></pre>
+
+<p><strong>Some notes about functions.</strong></p>
+
+<p>Keeping track of the scope of the variables is a key element of understanding functions. A variable declared inside of a function will only exist locally within that function. This means that if it is called outside of the function, that will not work. Also, this means that calling a function several times will call the variable several times, each time it will have no memory and be completely independent from other instances of it being called.</p>
+
+<p>Putting an <code>=</code> in the parameter of the function will make it so that if the user leaves that parameter empty, the function will default to the parameter you have chosen. This can be used to create optional parameters.</p>
+
+<pre><code>// in this example, if the user leaves "step" blank, the function will default to 1.
+function roundTo(n,step=1){
+  let remainder = n%step;
+  return n-remainder+(remainder&lt;step/2 ? 0:step);
+}</code></pre>
+
+<p>Closure is a confusing topic that I'm sure I will need to go back to, but for now, all that really means is that it allows you to nest functions.</p>
+<pre><code>function multiplier(factor){ return number =&gt; number*factor;}
+let twice = multiplier(2);
+console.log(twice(5));//-&gt;10</code></pre>
+
+<p>Recursion is OK, so long as you don't overflow the stack</p>
+<pre><code>function power(base, exponent){
+  if (exponent == 0){
+    return 1;
+  } else {
+    return base*power(base,exponent-1);
+  }
+}</code></pre>
+
+<hr>
+
+<h2>Chapter 5: Data Structures, Objects and Arrays</h2>
+
+<p>An array stores a sequence of values. You denote an array using square brackets and commas. You can call on a specific value in the array with square brackets as well.</p>
+<pre><code>let listOfNumbers = [2,3,5,7,11];
+console.log(listOfNumbers[2]); //-&gt; 5</code></pre>
+
+<p>Arrays can have properties (in fact all JavaScript values have properties). Some examples are things like <code>.length</code> as it is found in string.length.</p>
+<pre><code>console.log(listOfNumbers.length); //-&gt; 5</code></pre>
+
+<p>Properties can be accessed in one of two syntaxes, both slightly different:</p>
+<pre><code>value.x
+/* and */
+value[x]</code></pre>
+<p>when using the dot, x is the literal name of the property. When using square brackets, x is the evaluation of the property. So <code>value.x</code> is fetching a property named "x" and <code>value[x]</code> is fetching the value of the variable named "x" and spitting that out as the property name.</p>
+
+<p>Some properties like <code>toUpperCase</code> actually contain functions. <code>value.toUpperCase</code> returns the string capitalized. Properties that contain functions are called <em>methods</em>.</p>
+
+<pre><code>//some examples of methods
+let word = "TesT";
+let sequence = [1,2,3];
+console.log(word.toUpperCase()); //-&gt;TEST
+console.log(word.toLowerCase()); //-&gt;test
+sequence.push(4);
+sequence.push(5);
+console.log(sequence); //-&gt; [1,2,3,4,5]
+console.log(sequence.pop()); //-&gt;5
+console.log(sequence); //-&gt; [1,2,3,4]
+// push adds an element to the array, pop removes an element</code></pre>
+
+<p><strong>Objects</strong><br>
+Values of the type <em>object</em> are an arbitrary collection of properties. Here is an example of how to create an object:</p>
+<pre><code>let day1 = {
+  squirrel : false,
+  events: ["work","touched tree","pizza"]
+};</code></pre>
+<p>Inside the curly brackets you write a list of properties separated by commas. After each property you use a colon to write out it's values.</p>
+
+<pre><code>//operators for objects
+let anObject = {left: 1, right: 2};
+delete anObject.left; //delete removes the property from the object. this is different from setting the property to undefined, in that it completely removes it.
+
+console.log("left" in anObject); //-&gt; false
+console.log("right" in anObject); //-&gt; true
+
+//Object.keys tells you what properties an object has
+console.log(Object.keys(anObject)); //-&gt; ['left', 'right']
+
+//Object.assign copies properties from one object to another
+let anObject2 = {up:3, down:4};
+Object.assign(anObject, anObject2);
+console.log(anObject); //-&gt; { left: 1, right: 2, up: 3, down: 4 }</code></pre>
+<p>A way to create a function that adds to an object:</p>
+<pre><code>let journal = [];
+
+function addEntry(events,squirrel){
+  journal.push({events,squirrel});
+}
+
+addEntry(["work", "touched tree", "pizza", "running",
+          "television"], false);
+addEntry(["work", "ice cream", "cauliflower", "lasagna",
+          "touched tree", "brushed teeth"], false);
+addEntry(["weekend", "cycling", "break", "peanuts",
+          "beer"], true);</code></pre>
+
+<p><strong>Further Arrayology</strong><br>
+<code>push</code> and <code>pop</code> work for adding and removing elements at the <em>end</em> of an array. <code>unshift</code> and <code>shift</code> add and remove elements at the <em>beginning</em> of an array.</p>
+
+<p>To search for a specific value in an array from the beginning towards the end, use <code>indexOf</code>. To search from the end towards the beginning us <code>lastIndexOf</code>.</p>
+
+<pre><code>let arr=[1,2,3,2,1];
+console.log(arr.indexOf(2)); //-&gt; 1
+console.log(arr.lastIndexOf(2)); //-&gt; 3</code></pre>
+
+<p><code>slice</code> takes the start and end parameters and returns the elements between them. If one of the parameters is not given, it will take the upper or lower bound as the start or end of the array.</p>
+
+<pre><code>let arr=[0,1,2,3,4];
+arr.slice(2,4); //-&gt; [2,3]
+arr.slice(2); //-&gt; [2,3,4]
+arr.slice(0,2); //-&gt; [0,1,2]</code></pre>
+<p><code>concat</code> is used to concatenate two arrays. Much like the <code>+</code> operators with strings.</p>
+
+<p><strong>string properties</strong></p>
+
+<pre><code>string.slice(x,y); //slice of string 
+string.indexOf("x"); //returns the index of the character
+string.trim(); // returns string without white spaces
+string.padStart(x,"y"); // pads the string with x number of "y"s at the beggining of the string
+string.split("x"); //splits string at the point where "x" is found. removes "x".
+string.join("x"); //joins strings with "x" in the middle, in this example, string is an array of strings, and join makes it into a single string.
+string.repeat(x); //repeats string x amount of times
+string.length; // returns length of string
+string[x]; //returns element in x index of string</code></pre>
+
+<p><strong>The Math Object</strong></p>
+
+<pre><code>Math.cos() //cosine
+Math.sin() //sine
+Math.tan() //tangent
+Math.acos() //inverse cosine
+Math.asin() //inverse sine
+Math.atan() //inverse tangent
+Math.PI //the value Pi
+Math.random() //random number between 0 (inclusive) and 1 (exclusive)
+Math.floor() //round down to nearest whole number
+Math.ceil() //round up to nearest whole number
+Math.abs() //absolute value
+Math.sqrt() //square root</code></pre>
+
+<hr>
+
+<h2>Higher-Order Functions</h2>
+        </div>
+
+
+        <script src="/Assets/Scripts/lightbox.js"></script>
+        <script>
+          fetch("/header.html")
+            .then(response => response.text())
+            .then(html => {
+              document.getElementById("header").innerHTML = html;
+            });
+        </script>
+    </body>
+</html>

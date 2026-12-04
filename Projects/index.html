@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Projects</title>
+        <link rel="stylesheet" href="/Assets/Styles/fonts.css" />
+        <link rel="stylesheet" href="/Assets/Styles/style.css" />
+        <link rel="stylesheet" href="/Assets/Styles/navbar.css" />
+    </head>
+    <body>
+        <div id="header"></div>
+        
+        <div class="content">
+        <h1>Projects</h1>
+        <hr>
+        <h2>Linux and Programming Notes</h2>
+        <ul>
+            <li><a href="/Projects/LinuxNotes.html">Learning linux</a></li>
+            <li><a href="/Projects/abcde.html">abcde</a></li>
+            <li><a href="/Projects/ytdlp.html">yt-dlp</a></li>    
+           <li><a href="/Projects/WebsiteHowTo.html">Web Dev Basics</a></li>
+            <li><a href="/Projects/JavaScriptNotes1.html">Learning Javascript</a></li>
+            <li><a href="/Projects/ArduDeck">ArduDeck</a></li>        
+        </ul>
+        <hr>
+        <h2>Bookbinding</h2>
+        <ul>
+            <li><a href="/Projects/BeginnerBookbinding.html">Begginer Bookbinding</a></li>
+        </ul>
+        </div>
+        
+        <script src="/Assets/Scripts/lightbox.js"></script>
+        <script>
+          fetch("/header.html")
+            .then(response => response.text())
+            .then(html => {
+              document.getElementById("header").innerHTML = html;
+            });
+        </script>
+    </body>
+</html>

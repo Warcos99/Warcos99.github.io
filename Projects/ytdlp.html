@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>yt-dlp</title>
+        <link rel="stylesheet" href="/Assets/Styles/fonts.css" />
+        <link rel="stylesheet" href="/Assets/Styles/style.css" />
+        <link rel="stylesheet" href="/Assets/Styles/navbar.css" />
+    </head>
+    <body>
+        <div id="header"></div>
+        <div class="content">
+            <h1>Using yt-dlp to download music</h1>
+            <p>I will keep this dead simple, for more detailed information, please refer to the <a href="https://wiki.archlinux.org/title/Yt-dlp">arch wiki</a> and the <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp github page</a>.</p>
+            <ol>
+                <li>
+                <p>Install the program. You will need to install <em>yt-dlp</em> and <em>ffmpeg</em> at the very least.</p>
+                <pre><code>
+sudo pacman -S yt-dlp ffmpeg
+                </code></pre>
+                </li>
+                <li>
+                <p>Once installed, make a directory where you want your playlist to live. Navigate to that directory.</p>
+                <pre><code>
+mkdir ~/Music/myPlaylist
+cd ~/Music/myPlaylist
+                </code></pre>
+                </li>
+                <li>
+                <p>Run yt-dlp</p>
+                <pre><code>
+yt-dlp -x --audio-format mp3 --audio-quality 0 --output "%(playlist_index)s - %(title)s.%(ext)s" "[PlaylistURL]"
+                </code></pre>
+                </li>
+            </ol>
+            <p>you can get more options from the <code>man</code> page, but the ones i have selected here work for me:</p>
+            <pre><code>
+-x                  # Download audio only
+--audio-format mp3  #You are downloading music that has already been compressed by youtube, anything less compressed than an mp3 file will be a false indicator of quality here.
+--audio-quality 0   #highest quality option. Range is 1-10, default is 5. the lower the higher quality.
+--output "%(playlist_index)s - %(title)s.%(ext)s"    # names the files as :"01 - Track Title.mp3
+            </code></pre>
+            <p>Regarding the URL for your playlist, yt-dlp supports youtube.com and music.youtube.com links. Make sure your playlist is public, and that link should work. The order of the songs in the playlist will be the order in which they are downloaded and numbered. The titles of the songs will be the title of the video they come from. Use a music.youtube.com playlist for cleaner titles and metadata.<br>
+            You will need to import this into musicbrainz is you want truly clean metadata though.</p>
+        </div>
+
+        <script src="/Assets/Scripts/lightbox.js"></script>
+        <script>
+          fetch("/header.html")
+            .then(response => response.text())
+            .then(html => {
+              document.getElementById("header").innerHTML = html;
+            });
+        </script>
+    </body>
+</html>

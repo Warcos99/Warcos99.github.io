@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Heist</title>
+        <link rel="stylesheet" href="/Assets/Styles/fonts.css" />
+        <link rel="stylesheet" href="/Assets/Styles/style.css" />
+        <link rel="stylesheet" href="/Assets/Styles/navbar.css" />
+    </head>
+    <body>
+        <div id="header"></div>
+        <div class="content">
+            <h1>Heist</h1>
+            <h2>A poker inspired TTRPG about robbing a casino</h2>
+            <p>Hey yall, here is a game I've been putting toegether.  It is still a work in progress.  You play poker hands instead of rolling dice to determine narrative outcomes.  Check it out!</p>
+            <p>The game was intended to be printed out onto an 8-fold one page zine.  You will need one zine for the rules and one zine for the character archetypes and moves.  I encourage you to experience the game this way!<br>
+            If a physical zine is not a workable version for you, below is a standard pdf!</p>
+            <a href="/Assets/PDFs/HEIST-Zine.pdf">Heist - Zine Version</a>
+            <br>
+            <a href="/Assets/PDFs/HEIST-Full.pdf">Heist - Regular Version</a>
+        
+        
+        </div>
+
+        <script src="/Assets/Scripts/lightbox.js"></script>
+        <script>
+          fetch("/header.html")
+            .then(response => response.text())
+            .then(html => {
+              document.getElementById("header").innerHTML = html;
+            });
+        </script>
+    </body>
+</html>

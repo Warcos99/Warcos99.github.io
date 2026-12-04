@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Session1</title>
+        <link rel="stylesheet" href="/Assets/Styles/fonts.css" />
+        <link rel="stylesheet" href="/Assets/Styles/style.css" />
+        <link rel="stylesheet" href="/Assets/Styles/navbar.css" />
+    </head>
+    <body>
+        <div id="header"></div>
+        <div class="content">
+        <h1>State Sanctioned Nature</h1>
+        <h2>you are allowed to enjoy this</h2>
+        <div class="row">
+            <div class="column">
+                <img src="/Assets/Images/Photography/Session1/s1.webp">
+                <img src="/Assets/Images/Photography/Session1/s2.webp">
+                <img src="/Assets/Images/Photography/Session1/s3.webp">
+            </div>
+            <div class="column">
+                <img src="/Assets/Images/Photography/Session1/s4.webp">
+                <img src="/Assets/Images/Photography/Session1/s8.webp">
+                <img src="/Assets/Images/Photography/Session1/s6.webp">
+            </div>
+            <div class="column">
+                <img src="/Assets/Images/Photography/Session1/s7.webp">
+                <img src="/Assets/Images/Photography/Session1/s5.webp">
+            </div>
+            <div class="column">
+                <img src="/Assets/Images/Photography/Session1/s9.webp">
+                <img src="/Assets/Images/Photography/Session1/s10.webp">
+            </div>
+        </div>
+        <hr>
+        </div>
+
+        <script src="/Assets/Scripts/lightbox.js"></script>
+        <script>
+          fetch("/header.html")
+            .then(response => response.text())
+            .then(html => {
+              document.getElementById("header").innerHTML = html;
+            });
+        </script>
+    </body>
+</html>
