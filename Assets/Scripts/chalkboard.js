@@ -3,14 +3,33 @@ const ctx = canvas.getContext('2d');
 
 function resizeCanvas() {
   const dpr = window.devicePixelRatio || 1;
-  canvas.width = canvas.clientWidth * dpr;
-  canvas.height = canvas.clientHeight * dpr;
-  //ctx.scale(dpr, dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+  const w = Math.round(canvas.clientWidth * dpr);
+  const h = Math.round(canvas.clientHeight * dpr);
+
+  // nothing to do if the size hasn't actually changed
+  if (canvas.width === w && canvas.height === h) return;
+
+  // save the current drawing so a resize doesn't wipe it
+  const saved = document.createElement('canvas');
+  saved.width = canvas.width;
+  saved.height = canvas.height;
+  if (canvas.width && canvas.height) saved.getContext('2d').drawImage(canvas, 0, 0);
+
+  canvas.width = w;
+  canvas.height = h;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  // restore at its original pixel size (top-left anchored, not stretched)
+  if (saved.width && saved.height) {
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(saved, 0, 0);
+    ctx.restore();
+  }
 }
 
 resizeCanvas();
-window.addEventListener('resize', resizeCanvas);
+new ResizeObserver(resizeCanvas).observe(canvas);
 
 // ---- Chalk drawing ----
 
