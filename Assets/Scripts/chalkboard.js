@@ -5,55 +5,74 @@ function resizeCanvas() {
   const dpr = window.devicePixelRatio || 1;
   canvas.width = canvas.clientWidth * dpr;
   canvas.height = canvas.clientHeight * dpr;
-  ctx.scale(dpr, dpr);
-
-  // resizing resets these, so set them here every time
-  ctx.strokeStyle = '#ffffff';  // chalk white
-  ctx.lineWidth = 5;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
+  //ctx.scale(dpr, dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 }
 
 resizeCanvas();
 window.addEventListener('resize', resizeCanvas);
 
 // ---- Chalk drawing ----
-const chalk = {
-  color: '245,245,240',  // RGB of the chalk
-  size: 6                // brush diameter in px
-};
+
 
 // scatter tiny specks inside a circle around (x, y)
 function chalkDab(x, y) {
-  const r = chalk.size / 2;
-  const count = Math.ceil(r * r);        // bigger brush = more specks
+  const radius = chalk.size / 2;
+  const count = Math.ceil(radius * radius);
+  
+  if (chalk.erase) {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(0,0,0,1)';
+    ctx.fill();
+    ctx.globalCompositeOperation = 'source-over'; // always restore
+    return;
+  }
 
+  //generate random angle and random distance from click. make a dab at that point
   for (let i = 0; i < count; i++) {
     const angle = Math.random() * Math.PI * 2;
-    const dist = Math.sqrt(Math.random()) * r;   // sqrt keeps the spread even
-    const px = x + Math.cos(angle) * dist;
-    const py = y + Math.sin(angle) * dist;
+    const dist = Math.sqrt(Math.random()) * radius;
+    const newx = (dist * Math.cos(angle)) + x; //x=rcos(a)
+    const newy = (dist * Math.sin(angle)) + y; //y=rsin(a)
 
     // random opacity and size make it look grainy
-    ctx.fillStyle = `rgba(${chalk.color}, ${0.25 + Math.random() * 0.6})`;
-    ctx.fillRect(px, py, 1 + Math.random(), 1 + Math.random());
+    ctx.fillStyle = `rgba(${chalk.color}, ${0.15 + Math.random()})`;
+    ctx.fillRect(newx, newy, 1 + Math.random(), 1 + Math.random());
   }
 }
 
 // dab repeatedly along the line from the last point to the new one
 function chalkLine(x0, y0, x1, y1) {
-  const step = 1.5;                       // px between dabs
+  const step = 1.5;  
   const dist = Math.hypot(x1 - x0, y1 - y0);
   const n = Math.max(1, Math.floor(dist / step));
 
   for (let i = 1; i <= n; i++) {
     const t = i / n;
-    chalkDab(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t);
+    let xdiff = x1 - x0;
+    let xstep = xdiff * t;
+    let ydiff = y1 - y0;
+    let ystep = ydiff * t;
+    chalkDab(x0 + xstep, y0 + ystep);
   }
 }
 
 let drawing = false;
 let lastX = 0, lastY = 0;
+
+// chalk properties
+const tools ={
+  white: {color: '245,245,240', size: 4, erase: false},
+  pink: {color: '242,139,92', size: 4, erase: false},
+  blue: {color: '48,45,239', size: 4, erase: false},
+  thick: {color: '245,245,240', size: 8, erase: false},
+  erase: {color: '0,0,0', size: 16, erase: true},
+}
+let chalk = tools.white;
+
+
 
 canvas.addEventListener('pointerdown', (e) => {
   drawing = true;
@@ -68,6 +87,12 @@ canvas.addEventListener('pointermove', (e) => {
   chalkLine(lastX, lastY, e.offsetX, e.offsetY);
   lastX = e.offsetX;
   lastY = e.offsetY;
+});
+
+document.querySelectorAll('#toolbar button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    chalk = tools[btn.dataset.tool];
+  });
 });
 
 function stopDrawing() { drawing = false; }

@@ -108,10 +108,7 @@
 
   </head>
   <body>
-
-    <div class="layout">
-      <div id="header"></div>
-    </div>
+    <div id="header"></div>
     
     <div class="content">
       <h1>Magic the Gathering Life Tracker</h1>
@@ -272,9 +269,13 @@
     ]);
   </script>
 
-<!-- Scripts from template -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="/Assets/Scripts/loadcontent.js"></script>
-    <script src="/Assets/Scripts/lightbox.js"></script>
+  <script src="/Assets/Scripts/lightbox.js"></script>
+  <script>
+    fetch("/header.html")
+      .then(response => response.text())
+      .then(html => {
+        document.getElementById("header").innerHTML = html;
+      });
+  </script>
   </body>
 </html>
