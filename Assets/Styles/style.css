@@ -16,7 +16,7 @@
 body {
     background-color: var(--light);
     font-family: "Bookerly", "Times New Roman";
-    padding-top: 48px;
+    padding-top: none;
     margin: 0;
     font-size: 20px;
 }

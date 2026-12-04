@@ -1,5 +1,4 @@
-/* nav ul - unordered list
- * the whole list container */
+/* --------------------
 nav ul {
     display: flex;
     flex-wrap: wrap;
@@ -13,8 +12,6 @@ nav ul {
     width: 100%;
 }
 
-/* nav ul il a - <a> item inside of list inside of unordered list.
- * the actual link text, alignment colors, etc..*/
 nav ul li a {
     display: block;
     color: var(--light);
@@ -23,17 +20,14 @@ nav ul li a {
     text-decoration: none;
 }
 
-/* hover effect over clickable button */
 nav ul li a:hover {
     background-color: var(--accent1);
 }
 
-/* alternate color for active page */
 nav ul li a.active {
     background-color: #04aa6d;
 }
 
-/* adjustments for mobile version */
 @media (max-width: 600px) {
     nav ul {
         position: static;
@@ -44,4 +38,59 @@ nav ul li a.active {
         padding: 6px 8px;
         font-size: 20px;
     }
+}
+
+/* -------------------------------  */
+.navbar {
+    overflow: hidden;
+    background-color: var(--dark);
+    font-family: "Bookerly";
+}
+.navbar a {
+    float: left;
+    font-size: 24px;
+    color: var(--light);
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+.dropdown {
+    float: left;
+    overflow: hidden;
+}
+.dropdown .dropbtn{
+    font-size: 24px;
+    border: none;
+    outline: none;
+    color: var(--light);
+    padding: 14px 16px;
+    background-color: inherit;
+    font-family: inherit;
+    margin: 0;
+}
+
+.navbar a:hover, .dropdown:hover .dropbtn{
+    background-color: var(--accent2);
+}
+.dropdown-content{
+    display: none;
+    position: absolute;
+    background-color: var(--dark);
+    min-width: 160px;
+    box-shadow: 0px, 8px, 16px, 0px, var(--accent1);
+    z-index: 1;
+}
+.dropdown-content a {
+    float: none;
+    color: var(-light);
+    padding: 12px, 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+}
+.dropdown-content a:hover{
+    background-color: var(--accent2);
+}
+.dropdown:hover .dropdown-content {
+    display: block;
 }
